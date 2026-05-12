@@ -29,6 +29,11 @@ class Project(models.Model):
     description = models.TextField(blank=True)
     created_by = models.ForeignKey(User, on_delete=models.CASCADE, related_name='created_projects')
     members = models.ManyToManyField(User, related_name='assigned_projects', blank=True)
+    STATUS_CHOICES = [
+        ('active', 'Active'),
+        ('in_progress', 'In Progress'),
+    ]
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='active')
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
     is_active = models.BooleanField(default=True)

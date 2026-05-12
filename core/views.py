@@ -1,6 +1,8 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.contrib.auth import login
+from django.contrib.auth import login, authenticate, get_user_model
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.forms import AuthenticationForm
+from django.contrib.auth.views import LoginView
 from django.contrib import messages
 from django.db.models import Q, Count
 from django.utils import timezone
@@ -8,6 +10,34 @@ from .models import User, Project, Task, WorkLog, TaskHistory
 from .forms import CustomUserCreationForm, ProjectForm, TaskForm, WorkLogForm
 import json
 from django.http import JsonResponse
+
+class ProfessionalLoginView(LoginView):
+    template_name = 'registration/login.html'
+    form_class = AuthenticationForm
+    redirect_authenticated_user = True
+
+    def form_invalid(self, form):
+        username = self.request.POST.get('username', '').strip()
+        password = self.request.POST.get('password', '')
+        user_model = get_user_model()
+
+        if not username:
+            messages.error(self.request, 'Username is required.')
+            return self.render_to_response(self.get_context_data(form=form))
+
+        try:
+            user_model.objects.get(username=username)
+        except user_model.DoesNotExist:
+            messages.error(self.request, 'Username is wrong.')
+            return self.render_to_response(self.get_context_data(form=form))
+
+        if not authenticate(self.request, username=username, password=password):
+            messages.error(self.request, 'Password is wrong.')
+            return self.render_to_response(self.get_context_data(form=form))
+
+        messages.error(self.request, 'Login failed. Verify your username and password.')
+        return self.render_to_response(self.get_context_data(form=form))
+
 
 def register(request):
     if request.method == 'POST':
