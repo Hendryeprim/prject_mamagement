@@ -1,8 +1,13 @@
 from django.shortcuts import render, redirect, get_object_or_404
+<<<<<<< HEAD
 from django.contrib.auth import login, authenticate, get_user_model
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.views import LoginView
+=======
+from django.contrib.auth import login
+from django.contrib.auth.decorators import login_required
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 from django.contrib import messages
 from django.db.models import Q, Count
 from django.utils import timezone
@@ -11,6 +16,7 @@ from .forms import CustomUserCreationForm, ProjectForm, TaskForm, WorkLogForm
 import json
 from django.http import JsonResponse
 
+<<<<<<< HEAD
 class ProfessionalLoginView(LoginView):
     template_name = 'registration/login.html'
     form_class = AuthenticationForm
@@ -39,6 +45,8 @@ class ProfessionalLoginView(LoginView):
         return self.render_to_response(self.get_context_data(form=form))
 
 
+=======
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 def register(request):
     if request.method == 'POST':
         form = CustomUserCreationForm(request.POST)
@@ -136,10 +144,13 @@ def project_detail(request, pk):
 
 @login_required
 def project_create(request):
+<<<<<<< HEAD
     if not request.user.is_super_admin:
         messages.error(request, 'You do not have permission to create a project.')
         return redirect('dashboard')
 
+=======
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
     if request.method == 'POST':
         form = ProjectForm(request.POST)
         if form.is_valid():
@@ -182,10 +193,13 @@ def task_list(request):
 
 @login_required
 def task_create(request):
+<<<<<<< HEAD
     if not request.user.is_super_admin:
         messages.error(request, 'You do not have permission to create a task.')
         return redirect('dashboard')
 
+=======
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
     if request.method == 'POST':
         form = TaskForm(request.POST)
         if form.is_valid():

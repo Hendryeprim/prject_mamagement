@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 {% extends 'base.html' %}
+=======
+ {% extends 'base.html' %}
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 
 {% block title %}Projects - Project Manager{% endblock %}
 
@@ -7,6 +11,7 @@
     <!-- Header -->
     <div class="flex justify-between items-center mb-8">
         <div>
+<<<<<<< HEAD
             <h1 class="text-3xl font-bold text-slate-900">Projects</h1>
             <p class="text-slate-600 mt-2">Manage your projects and track progress</p>
         </div>
@@ -15,15 +20,30 @@
                 <i class="fas fa-plus mr-2"></i>New Project
             </a>
         {% endif %}
+=======
+            <h1 class="text-3xl font-bold text-gray-900">Projects</h1>
+            <p class="text-gray-600 mt-2">Manage your projects and track progress</p>
+        </div>
+        <a href="{% url 'project_create' %}" class="bg-primary-600 text-black px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors font-medium flex items-center">
+            <i class="fas fa-plus mr-2"></i>New Project
+        </a>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
     </div>
 
     <!-- Projects Grid -->
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {% for project in projects %}
+<<<<<<< HEAD
             <div class="bg-white rounded-lg shadow-sm border border-slate-200 hover:shadow-md transition-shadow">
                 <div class="p-6">
                     <div class="flex items-center justify-between mb-4">
                         <h3 class="text-xl font-semibold text-slate-900 truncate">{{ project.name }}</h3>
+=======
+            <div class="bg-white rounded-lg shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-xl font-semibold text-gray-900 truncate">{{ project.name }}</h3>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                         <div class="flex items-center space-x-2">
                             {% if project.created_by == user %}
                                 <i class="fas fa-crown text-yellow-500" title="Project Owner"></i>
@@ -31,11 +51,16 @@
                         </div>
                     </div>
                     
+<<<<<<< HEAD
                     <p class="text-slate-600 text-sm mb-4 line-clamp-3">{{ project.description|default:"No description available" }}</p>
+=======
+                    <p class="text-gray-600 text-sm mb-4 line-clamp-3">{{ project.description|default:"No description available" }}</p>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                     
                     <!-- Progress Bar -->
                     <div class="mb-4">
                         <div class="flex justify-between items-center mb-2">
+<<<<<<< HEAD
                             <span class="text-sm font-medium text-slate-700">Progress</span>
                             <span class="text-sm text-slate-500">{{ project.completed_tasks }}/{{ project.total_tasks }} tasks</span>
                         </div>
@@ -45,10 +70,22 @@
                         </div>
                         <div class="text-right">
                             <span class="text-xs text-slate-500">{{ project.progress_percentage }}% complete</span>
+=======
+                            <span class="text-sm font-medium text-gray-700">Progress</span>
+                            <span class="text-sm text-gray-500">{{ project.completed_tasks }}/{{ project.total_tasks }} tasks</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-2">
+                            <div class="bg-primary-600 h-2 rounded-full transition-all duration-300" 
+                                 style="width: '{{ project.progress_percentage }}%'"></div>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-gray-500">{{ project.progress_percentage }}% complete</span>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                         </div>
                     </div>
                     
                     <!-- Project Stats -->
+<<<<<<< HEAD
                     <div class="flex items-center justify-between text-sm text-slate-500 mb-4">
                         <div class="flex items-center gap-2">
                             <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">
@@ -58,6 +95,12 @@
                                 <i class="fas fa-users mr-1"></i>
                                 <span>{{ project.members.count }} member{{ project.members.count|pluralize }}</span>
                             </div>
+=======
+                    <div class="flex items-center justify-between text-sm text-gray-500 mb-4">
+                        <div class="flex items-center">
+                            <i class="fas fa-users mr-1"></i>
+                            <span>{{ project.members.count }} member{{ project.members.count|pluralize }}</span>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                         </div>
                         <div class="flex items-center">
                             <i class="fas fa-calendar mr-1"></i>
@@ -66,6 +109,7 @@
                     </div>
                     
                     <!-- Action Button -->
+<<<<<<< HEAD
                     <div class="flex flex-wrap gap-2">
                         <a href="{% url 'project_detail' project.pk %}" 
                            class="flex-1 min-w-[120px] bg-sky-600 text-white text-center py-2 px-4 rounded-lg hover:bg-sky-700 transition-colors text-sm font-medium">
@@ -77,10 +121,18 @@
                                 Edit
                             </a>
                         {% endif %}
+=======
+                    <div class="flex space-x-2">
+                        <a href="{% url 'project_detail' project.pk %}" 
+                           class="flex-1 bg-primary-600 text-white text-center py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors text-sm font-medium">
+                            View Details
+                        </a>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                     </div>
                 </div>
             </div>
         {% empty %}
+<<<<<<< HEAD
             <div class="col-span-full flex flex-col items-center justify-center py-12 text-slate-500">
                 <i class="fas fa-folder-open text-6xl mb-4"></i>
                 <h3 class="text-xl font-medium mb-2">No projects yet</h3>
@@ -90,6 +142,15 @@
                         <i class="fas fa-plus mr-2"></i>Create Your First Project
                     </a>
                 {% endif %}
+=======
+            <div class="col-span-full flex flex-col items-center justify-center py-12 text-gray-500">
+                <i class="fas fa-folder-open text-6xl mb-4"></i>
+                <h3 class="text-xl font-medium mb-2">No projects yet</h3>
+                <p class="text-center mb-6 max-w-md">Get started by creating your first project to organize your tasks and collaborate with your team.</p>
+                <a href="{% url 'project_create' %}" class="bg-primary-600 text-white px-6 py-3 rounded-lg hover:bg-primary-700 transition-colors font-medium flex items-center">
+                    <i class="fas fa-plus mr-2"></i>Create Your First Project
+                </a>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
             </div>
         {% endfor %}
     </div>

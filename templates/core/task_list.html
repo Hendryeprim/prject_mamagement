@@ -10,11 +10,17 @@
             <h1 class="text-3xl font-bold text-gray-900">Tasks</h1>
             <p class="text-gray-600 mt-2">Manage and track your tasks</p>
         </div>
+<<<<<<< HEAD
         {% if user.is_super_admin %}
             <a href="{% url 'task_create' %}" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-medium flex items-center">
                 <i class="fas fa-plus mr-2"></i>New Task
             </a>
         {% endif %}
+=======
+        <a href="{% url 'task_create' %}" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition-colors font-medium flex items-center">
+            <i class="fas fa-plus mr-2"></i>New Task
+        </a>
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
     </div>
 
     <!-- Filters -->
@@ -94,11 +100,17 @@
                         <!-- Task Actions -->
                         <div class="flex items-center space-x-2 ml-4">
                             {% if task.status == 'todo' %}
+<<<<<<< HEAD
                                 <button onclick="updateTaskStatus({{ task.id }}, 'in_progress')" 
+=======
+                                <button data-task-id="{{ task.id }}" data-new-status="in_progress"
+                                        onclick="updateTaskStatus(this.dataset.taskId, this.dataset.newStatus)"
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                                         class="bg-yellow-600 text-white px-3 py-1 rounded text-sm hover:bg-yellow-700 transition-colors">
                                     Start
                                 </button>
                             {% elif task.status == 'in_progress' %}
+<<<<<<< HEAD
                                 <button onclick="updateTaskStatus({{ task.id }}, 'done')" 
                                         class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700 transition-colors">
                                     Complete
@@ -109,6 +121,21 @@
                                 </button>
                             {% else %}
                                 <button onclick="updateTaskStatus({{ task.id }}, 'in_progress')" 
+=======
+                                <button data-task-id="{{ task.id }}" data-new-status="done"
+                                        onclick="updateTaskStatus(this.dataset.taskId, this.dataset.newStatus)"
+                                        class="bg-green-600 text-white px-3 py-1 rounded text-sm hover:bg-green-700 transition-colors">
+                                    Complete
+                                </button>
+                                <button data-task-id="{{ task.id }}" data-new-status="todo"
+                                        onclick="updateTaskStatus(this.dataset.taskId, this.dataset.newStatus)"
+                                        class="bg-gray-600 text-white px-3 py-1 rounded text-sm hover:bg-gray-700 transition-colors">
+                                    Move to To-Do
+                                </button>
+                            {% else %}
+                                <button data-task-id="{{ task.id }}" data-new-status="in_progress"
+                                        onclick="updateTaskStatus(this.dataset.taskId, this.dataset.newStatus)"
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
                                         class="bg-yellow-600 text-white px-3 py-1 rounded text-sm hover:bg-yellow-700 transition-colors">
                                     Reopen
                                 </button>
@@ -135,4 +162,8 @@
         </div>
     </div>
 </div>
+<<<<<<< HEAD
 {% endblock %}
+=======
+{% endblock %}
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3

@@ -26,7 +26,11 @@ class CustomUserCreationForm(UserCreationForm):
 class ProjectForm(forms.ModelForm):
     class Meta:
         model = Project
+<<<<<<< HEAD
         fields = ('name', 'description', 'members', 'status')
+=======
+        fields = ('name', 'description', 'members')
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
         widgets = {
             'name': forms.TextInput(attrs={
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md '
@@ -36,9 +40,12 @@ class ProjectForm(forms.ModelForm):
                          'focus:outline-none focus:ring-2 focus:ring-blue-500',
                 'rows': 4}),
             'members': forms.CheckboxSelectMultiple(attrs={'class': 'space-y-2'}),
+<<<<<<< HEAD
             'status': forms.Select(attrs={
                 'class': 'w-full px-3 py-2 border border-gray-300 rounded-md '
                          'focus:outline-none focus:ring-2 focus:ring-blue-500'}),
+=======
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
         }
 
 

@@ -2,6 +2,7 @@ import os
 from pathlib import Path
 from decouple import config
 
+<<<<<<< HEAD
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
@@ -12,6 +13,27 @@ SECRET_KEY = config('SECRET_KEY', default='django-insecure-your-secret-key-here'
 DEBUG = config('DEBUG', default=True, cast=bool)
 
 ALLOWED_HOSTS = ['localhost', '127.0.0.1', '0.0.0.0']
+=======
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Secret Key
+SECRET_KEY = config('SECRET_KEY', default='django-insecure-your-secret-key-here')
+
+# Debug off in production
+DEBUG = config('DEBUG', default=False, cast=bool)
+
+# Allowed hosts for Render
+ALLOWED_HOSTS = [
+    'project-management-a8pr.onrender.com',
+    'localhost',
+    '127.0.0.1'
+]
+
+# CSRF trusted origins for Render
+CSRF_TRUSTED_ORIGINS = [
+    'https://project-management-a8pr.onrender.com'
+]
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 
 # Application definition
 INSTALLED_APPS = [
@@ -53,6 +75,10 @@ TEMPLATES = [
     },
 ]
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 WSGI_APPLICATION = 'projectmanager.wsgi.application'
 
 # Database
@@ -65,6 +91,7 @@ DATABASES = {
 
 # Password validation
 AUTH_PASSWORD_VALIDATORS = [
+<<<<<<< HEAD
     {
         'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator',
     },
@@ -77,6 +104,12 @@ AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
+=======
+    {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.CommonPasswordValidator'},
+    {'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator'},
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 ]
 
 # Internationalization
@@ -87,9 +120,13 @@ USE_TZ = True
 
 # Static files (CSS, JavaScript, Images)
 STATIC_URL = '/static/'
+<<<<<<< HEAD
 STATICFILES_DIRS = [
     BASE_DIR / 'static',
 ]
+=======
+STATICFILES_DIRS = [BASE_DIR / 'static']
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 
 # Media files
@@ -115,6 +152,10 @@ REST_FRAMEWORK = {
     'DEFAULT_PERMISSION_CLASSES': [
         'rest_framework.permissions.IsAuthenticated',
     ],
+<<<<<<< HEAD
     
 }
   
+=======
+}
+>>>>>>> 8167baef205523defe709f44fa8bbba86bfeada3
